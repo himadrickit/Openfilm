@@ -74,7 +74,11 @@ doctor:
 	  || echo "none yet - run: make extract PKG=path/to/ProCCD.apkm"
 
 # ------------------------------------------------------------------ look packs
-extract: $(LOOKS)/index.json
+extract-raw: $(LOOKS)/index.json
+
+.PHONY: extract
+extract: extract-raw
+	@$(MAKE) --no-print-directory derive
 $(LOOKS)/index.json:
 	@test -n "$(PKG)" || { echo 'no package given. try:  make extract PKG="path/to/ProCCD.apkm"'; exit 2; }
 	@test -f "$(PKG)" || { echo "not found: $(PKG)"; exit 2; }
@@ -86,6 +90,7 @@ rextract:
 	@test -f "$(PKG)" || { echo "not found: $(PKG)"; exit 2; }
 	python3 tools/extract_looks.py --apk "$(PKG)" --out "$(LOOKS)" --fresh \
 	  $(if $(wildcard $(DEVICE_LUTS)),--lut-dir $(DEVICE_LUTS),)
+	@$(MAKE) --no-print-directory derive
 
 verify:
 	@python3 tools/verify_looks.py "$(LOOKS)"
@@ -172,3 +177,7 @@ v: verify
 b: bundle
 a: apk
 i: install
+
+
+derive:
+	python3 tools/gen_looks.py --looks $(LOOKS)

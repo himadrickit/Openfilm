@@ -38,8 +38,12 @@
       # nixpkgs revisions that do not expose gradle_8.
       gradleFor = pkgs: pkgs.gradle_8 or pkgs.gradle;
 
+      # numpy + pillow for tools/gen_looks.py, inside the shell so that
+      # `make derive` never has to spawn a nix shell of its own.
+      pythonFor = pkgs: pkgs.python3.withPackages (ps: [ ps.numpy ps.pillow ]);
+
       commonShell = pkgs: pkgs.mkShell {
-        packages = [ pkgs.python3 pkgs.glslang pkgs.nixpkgs-fmt ];
+        packages = [ (pythonFor pkgs) pkgs.glslang pkgs.nixpkgs-fmt ];
         shellHook = ''
           echo "OpenFilm tools - python $(python3 -V 2>&1 | cut -d' ' -f2), glslang from nixpkgs"
           echo "  make extract PKG=path/to/ProCCD.apkm"
@@ -58,7 +62,7 @@
           packages = [
             pkgs.jdk17
             gradle
-            pkgs.python3
+            (pythonFor pkgs)
             pkgs.glslang
             pkgs.nixpkgs-fmt
             sdk

@@ -60,6 +60,31 @@ class Look(
         )
     }
 
+    /** Apply the selected camera-specific filter after the base camera look. */
+    fun withFilter(filter: CameraFilter, strength: Float): Look {
+        val amount = strength.coerceIn(0f, 1f)
+        if (amount <= 0f || filter.id == "original") return this
+        return Look(
+            id, name, about, cover, lutPath, chain,
+            exposure = exposure + filter.exposure * amount,
+            contrast = contrast * (1f + (filter.contrast - 1f) * amount),
+            saturation = saturation * (1f + (filter.saturation - 1f) * amount),
+            warmth = warmth + filter.warmth * amount,
+            fade = (fade + filter.fade * amount).coerceIn(0f, 1f),
+            lutIntensity = lutIntensity,
+            softness = (softness + filter.softness * amount).coerceIn(0f, 1f),
+            grainAmount = (grainAmount + filter.grainAmount * amount).coerceIn(0f, 1f),
+            grainSize = grainSize,
+            halationAmount = (halationAmount + filter.halationAmount * amount).coerceIn(0f, 1f),
+            halationThreshold = halationThreshold,
+            halationTint = halationTint,
+            vigAmount = (vigAmount + filter.vignetteAmount * amount).coerceIn(0f, 1f),
+            vigInner = vigInner,
+            vigOuter = vigOuter,
+            dispersion = (dispersion + filter.dispersion * amount).coerceIn(0f, 1f)
+        )
+    }
+
     companion object {
         /** Pass-through, used before a pack is selected or if none could be loaded. */
         val NEUTRAL = Look(

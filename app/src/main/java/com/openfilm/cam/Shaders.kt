@@ -29,6 +29,8 @@ uniform float uContrast;
 uniform float uSaturation;
 uniform float uWarmth;
 uniform float uFade;
+uniform int uFilterMode;
+uniform float uFilterStrength;
 
 vec3 atlas(vec3 c) {
     float b = clamp(c.b, 0.0, 0.9999) * 64.0;
@@ -56,6 +58,40 @@ void main() {
     if (uUseLut > 0.5) {
         c = mix(c, atlas(clamp(c, 0.0, 1.0)), uLutIntensity);
     }
+
+    // OpenFilm-authored creative filter layer, applied after the camera LUT.
+    vec3 styled = c;
+    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    if (uFilterMode == 1) {
+        styled = c * vec3(1.08, 1.02, 0.91) + vec3(0.015, 0.005, -0.012);
+    } else if (uFilterMode == 2) {
+        styled = c * vec3(0.92, 1.00, 1.09) + vec3(-0.008, 0.005, 0.018);
+    } else if (uFilterMode == 3) {
+        styled = vec3(lum);
+    } else if (uFilterMode == 4) {
+        styled = c * 0.84 + vec3(0.12);
+    } else if (uFilterMode == 5) {
+        vec3 punch = (c - 0.5) * 1.12 + 0.5;
+        float punchLum = dot(punch, vec3(0.2126, 0.7152, 0.0722));
+        styled = mix(vec3(punchLum), punch, 1.20);
+    } else if (uFilterMode == 6) {
+        styled = vec3(
+            dot(c, vec3(0.393, 0.769, 0.189)),
+            dot(c, vec3(0.349, 0.686, 0.168)),
+            dot(c, vec3(0.272, 0.534, 0.131))
+        );
+    } else if (uFilterMode == 7) {
+        styled = c * vec3(1.02, 1.00, 1.04) + vec3(0.025, 0.018, 0.035);
+    } else if (uFilterMode == 8) {
+        styled = c * vec3(1.04, 0.99, 1.06);
+        styled.r = mix(styled.r, c.g, 0.035);
+        styled.b = mix(styled.b, c.r, 0.045);
+    } else if (uFilterMode == 9) {
+        vec3 bleach = (c - 0.5) * 1.18 + 0.5;
+        float bleachLum = dot(bleach, vec3(0.2126, 0.7152, 0.0722));
+        styled = mix(vec3(bleachLum), bleach, 0.56);
+    }
+    c = mix(c, clamp(styled, 0.0, 1.0), clamp(uFilterStrength, 0.0, 1.0));
 
     gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }

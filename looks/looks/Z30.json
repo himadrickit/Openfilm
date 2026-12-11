@@ -38,31 +38,5 @@
   },
   "dispersion": 0.0
  },
- "about": "The bright, rich colors faithfully render tones and details in different lighting conditions, making it suitable for a variety of scenes.",
- "exposure": -0.343,
- "contrast": 1.06,
- "saturation": 1.6,
- "warmth": 0.9,
- "fade": 0.0,
- "softness": 0.0,
- "dispersion": 0.2,
- "grain": {
-  "amount": 0.341,
-  "size": 1.0
- },
- "vignette": {
-  "amount": 0.85,
-  "inner": 0.35,
-  "outer": 0.95
- },
- "halation": {
-  "amount": 0.0,
-  "threshold": 0.75,
-  "tint": [
-   1.0,
-   0.92,
-   0.82
-  ]
- },
- "lutIntensity": 0.0
+ "about": "The bright, rich colors faithfully render tones and details in different lighting conditions, making it suitable for a variety of scenes."
 }

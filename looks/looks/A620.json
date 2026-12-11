@@ -39,31 +39,5 @@
   },
   "dispersion": 0.0
  },
- "about": "The photos taken by this camera have a cold tone, whether it is shooting street scenes or recording daily fragments, they all have a sense of winter atmosphere. It is especially suitable for taking portraits, which makes the skin tone rosy and fair. Now use this camera to record the beautiful moments of winter.",
- "exposure": -0.033,
- "contrast": 1.25,
- "saturation": 1.227,
- "warmth": -0.516,
- "fade": 0.0,
- "softness": 0.0,
- "dispersion": 0.114,
- "grain": {
-  "amount": 0.5,
-  "size": 1.0
- },
- "vignette": {
-  "amount": 0.85,
-  "inner": 0.35,
-  "outer": 0.95
- },
- "halation": {
-  "amount": 0.088,
-  "threshold": 0.75,
-  "tint": [
-   1.0,
-   0.92,
-   0.82
-  ]
- },
- "lutIntensity": 0.0
+ "about": "The photos taken by this camera have a cold tone, whether it is shooting street scenes or recording daily fragments, they all have a sense of winter atmosphere. It is especially suitable for taking portraits, which makes the skin tone rosy and fair. Now use this camera to record the beautiful moments of winter."
 }

@@ -1,30 +1,26 @@
 # OpenFilm
 
 A film-look camera you own: **no account, no paywall, no network, no analytics.**
-One Kotlin activity, zero third-party dependencies, ~700 lines of source plus your look packs.
+OpenFilm is a separate Android Camera2/OpenGL ES app built with platform APIs and Kotlin.
 
-It is a small re-implementation of the *idea* behind apps like ProCCD — a GPU shader chain
-that mimics a compact film camera — written from scratch. Shaders, schema and app code are
-original; the only thing that arrives from outside is the set of look packs you generate
-yourself with `make extract`.
+The camera UI, rendering pipeline, and current filter layer are OpenFilm implementations.
+This project does not use a commercial camera app's decompiled application source. The
+existing look packs are separate data/artwork; keep them private unless you have the rights
+to redistribute them.
 
 
-## Status — what is actually verified
-
-Compiled and checked in this workspace, not just written:
+## Status — current source snapshot
 
 | Check | Result |
 |---|---|
-| `gradle :app:assembleDebug` | **BUILD SUCCESSFUL** — `dist/OpenFilm-1.0-debug.apk`, **3.1 MB** |
-| APK contents | 117 look-pack files bundled, `minSdk 24`, `targetSdk 34` |
-| Permissions in manifest | `CAMERA` only (+ storage write on API ≤ 28) |
-| GLSL (all 5 programs) | validated as GLSL ES 3.00 with `glslangValidator` |
-| `make extract` | 55 look packs, 55 covers, 5 colour cubes shipped in-package |
-| `make verify` | packs ok |
+| `python3 tools/verify_looks.py looks` | **PASS** — 55 looks, 55 covers, 52/55 LUT cubes found |
+| `python3 tools/dump_glsl.py /tmp/of-glsl` | **PASS** — extracted all 5 shader programs |
+| Android compile | **Not run here** — this workspace has no Gradle installation or Android SDK |
+| GLSL validator | **Not run here** — `glslangValidator` is not installed |
+| On-device preview / camera controls | **Not tested** — requires an Android device |
 
-Not verified, because there is no phone in here: on-device camera orientation, and the
-actual look of the output. Expect one round of tuning on those two things; both have
-documented hooks (long-press the title for rotation, sliders/shaders for the look).
+The uploaded baseline README described an earlier successful APK build. No APK is included
+in this source snapshot, and the Phase 1 edits have not been rebuilt in this environment.
 
 ---
 
@@ -36,11 +32,13 @@ camera (OES) ──► grade + 3D LUT ──► bright pass ──► blur H ─
                                           halation ─ dispersion ─ softness ─ vignette ─ grain
 ```
 
-* live GL preview at up to 2048 px (largest 4:3 aware preview stream the sensor offers)
-* each **look pack** = ordered stage chain + numeric params + optional 512×512 LUT atlas
-* one master **intensity** fader (0–2×) on top of the pack's own numbers
-* shutter reads the framebuffer back → JPEG into `Pictures/OpenFilm`
-* works entirely offline; look packs are plain JSON, editable on-device
+* live Camera2 preview with a GPU look pipeline; the current selected effect is also used for capture
+* 55 camera-style look packs with numeric grading and optional 512×512 LUT atlases
+* a camera-look carousel with a context-specific row of OpenFilm-authored sub-filters underneath; selections and strength are remembered per camera look (the variants are not verified ProCCD presets)
+* a dedicated Frames screen with six OpenFilm border previews, a persistent frame selection, and borders applied to saved photo/booth captures
+* Camera2 exposure compensation, manual ISO/shutter presets where supported, white-balance presets, pinch zoom, and tap-to-focus
+* existing photo/booth modes, flash, 3s/10s timer, grid, crop ratios, front/back switching, optional date stamp, and save to `Pictures/OpenFilm`
+* works offline; look packs are plain JSON and editable on-device
 
 ## Build
 
@@ -55,8 +53,8 @@ make build           # bundle looks + assembleDebug
 make install         # adb install -r on the attached device
 ```
 
-A prebuilt debug APK is in `dist/OpenFilm-1.0-debug.apk` (debug-signed, install with
-`adb install -r dist/OpenFilm-1.0-debug.apk`).
+No APK is bundled with this source archive. After installing the Android SDK, build with
+`make build`; the debug APK will be created by Gradle under `app/build/outputs/apk/debug/`.
 
 `make extract` needs `python3` only. `make build` needs JDK 17+ and the Android SDK
 (platform 34, build-tools 34). No network access is needed at runtime.
@@ -115,40 +113,39 @@ layout) — drop any cube in that format into `looks/lut/` and point at it.
 
 * no premium gate, no trial timers, no login, **nothing phones home** — the manifest has
   one permission (`CAMERA`), plus storage write on API ≤ 28 for saving photos
-* no bundled proprietary assets: look packs are generated locally from a package you
-  already own, and stay on your device
-* the source is yours to change; the interesting knobs are in `Shaders.kt`
+* OpenFilm camera UI and rendering code are separate from the commercial application source
+* this source archive contains user-provided look-pack artwork/data; keep those assets private unless you have redistribution rights
+* the app label and interface use OpenFilm branding; attribution/provenance for the look packs is not removed
+* the source is yours to change; the rendering knobs are in `Shaders.kt`
 
 ## Known limitations (honest list)
 
-* **Stills are captured from the GL preview stream** (≤ 2048 px), not from a full-resolution
-  sensor read. Adding a YUV `ImageReader` → shader path is the next step if you want 12 MP
-  photos; the composite pass already writes to an FBO, so `readStill()` is the only function
-  that changes.
-* **Orientation** is computed from `SENSOR_ORIENTATION` and a portrait-locked activity.
-  If the preview is sideways on your device, long-press the **OPENFILM** title to cycle a
-  0/90/180/270 override, then bake the right value into `GlCameraView.buildUvMatrix()`.
-* Front camera switching is not wired to a button yet (`CameraController.lensFacing` is the hook).
-* LUT upload expects the 512×512 atlas; other sizes are ignored with a log warning rather
+* **Stills are captured from the GL preview stream** (the capture path is capped at 1920 px),
+  not from a full-resolution sensor read. A sensor still / `ImageReader` pipeline is planned.
+* **Orientation** is computed from `SENSOR_ORIENTATION` and the portrait-locked activity;
+  validate the output on real devices before release.
+* Manual ISO/shutter controls depend on the camera advertising manual-sensor support; unsupported controls show as unavailable.
+* Video recording, photo import/editing, batch edits, collage/templates, and RAW capture are later roadmap phases; see `FEATURE_ROADMAP.md`.
+* LUT upload expects a 512×512 atlas; other sizes are ignored with a log warning rather
   than producing garbage colours.
 
 ## Layout
 
 ```
-Makefile                    extract / looks / build / install / push-looks / pull-cache
-tools/extract_looks.py      package -> look packs (decrypt, normalise, index)
-tools/proccd_asset_decrypt.py  asset de-obfuscator used by the extractor
-looks/                      generated look packs (index.json, looks/, lut/, cover/)
-dist/OpenFilm-1.0-debug.apk  prebuilt debug APK (3.1 MB)
+Makefile                    look-pack checks, bundling, Android build/install targets
+tools/extract_looks.py      optional user-side look-pack data importer
 tools/verify_looks.py       pack sanity check (`make verify`)
-tools/dump_glsl.py          pull the GLSL out of Shaders.kt for offline validation
+tools/dump_glsl.py          extract GLSL for offline validation
+looks/                      look packs (index.json, looks/, lut/, cover/)
+FEATURE_ROADMAP.md          staged scope and known feature boundaries
 app/src/main/java/com/openfilm/cam/
-    MainActivity.kt         UI, permissions, capture-to-MediaStore
-    GlCameraView.kt         EGL setup, 5-pass chain, FBOs, readback
-    CameraController.kt     Camera2 open/session/preview-size selection
-    Look.kt                 schema + intensity scaling
+    MainActivity.kt         UI, permissions, camera controls, capture-to-MediaStore
+    CameraController.kt     Camera2 preview, exposure, white balance, zoom, focus
+    CameraFilter.kt         OpenFilm-authored filter shelf and presets
+    GlCameraView.kt         EGL setup, shader chain, FBOs, still readback
+    Look.kt                 look schema, intensity and filter combination
     LookStore.kt            assets -> files -> external lookup, LUT/cover loading
-    Shaders.kt              GLSL ES 3.00 programs
+    Shaders.kt              GLSL ES shader programs
 ```
 
 ## Licence

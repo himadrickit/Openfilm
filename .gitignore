@@ -39,3 +39,4 @@ __pycache__/
 result
 result-*
 /.gradle-home
+/flake.lock

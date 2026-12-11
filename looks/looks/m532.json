@@ -38,31 +38,5 @@
   },
   "dispersion": 0.0
  },
- "about": "This camera was inspired by the Kodak M532. Slightly less saturated, yellowish tones, soft colors and good skin tones,  suitable for portraits and outdoor shooting in cloudy days.",
- "exposure": -0.179,
- "contrast": 1.197,
- "saturation": 0.55,
- "warmth": 0.023,
- "fade": 0.0,
- "softness": 0.0,
- "dispersion": 0.0,
- "grain": {
-  "amount": 0.5,
-  "size": 1.0
- },
- "vignette": {
-  "amount": 0.85,
-  "inner": 0.35,
-  "outer": 0.95
- },
- "halation": {
-  "amount": 0.006,
-  "threshold": 0.75,
-  "tint": [
-   1.0,
-   0.92,
-   0.82
-  ]
- },
- "lutIntensity": 0.0
+ "about": "This camera was inspired by the Kodak M532. Slightly less saturated, yellowish tones, soft colors and good skin tones,  suitable for portraits and outdoor shooting in cloudy days."
 }

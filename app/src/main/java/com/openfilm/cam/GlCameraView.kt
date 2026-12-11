@@ -16,11 +16,13 @@ import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 
 /**
- * Preview + effect chain + still capture.
+ * Preview, effect chain, and still capture.
  *
- * The render target is always exactly screen sized. Rotation and the aspect
- * crop happen while sampling, never by resizing targets, so the final
- * glBlitFramebuffer is a plain 1:1 copy.
+ * The preview renders into a centred frame whose aspect is the one selected in
+ * MainActivity; the screen is cleared to black around it. Capture re-renders the
+ * same chain into the same data structure at a resolution taken from that
+ * aspect, so the saved file has the chosen ratio and does not depend on the
+ * screen size.
  */
 class GlCameraView(context: Context) : GLSurfaceView(context) {
 
@@ -41,8 +43,16 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         holder.setFormat(android.graphics.PixelFormat.OPAQUE)
     }
 
-    fun submitLook(look: Look?, lutBytes: ByteArray?, master: Float) {
-        queueEvent { renderer.setLook(look?.scaled(master), lutBytes) }
+    fun submitLook(
+        look: Look?,
+        lutBytes: ByteArray?,
+        master: Float,
+        filter: CameraFilter = CameraFilters.all.first(),
+        filterStrength: Float = 1f
+    ) {
+        queueEvent {
+            renderer.setLook(look?.scaled(master), lutBytes, filter, filterStrength)
+        }
     }
 
     fun requestStill() {
@@ -58,6 +68,22 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         requestRender()
     }
 
+    fun setDeviceRotation(deg: Int) {
+        queueEvent {
+            renderer.deviceRotation = deg
+            renderer.dirtyMatrices = true
+        }
+        requestRender()
+    }
+
+    fun setPreviewAspect(ratio: Float) {
+        queueEvent {
+            renderer.previewAspect = ratio
+            renderer.dirtyMatrices = true
+        }
+        requestRender()
+    }
+
     fun setPreviewSize(width: Int, height: Int) {
         queueEvent {
             renderer.texW = width
@@ -67,9 +93,9 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         requestRender()
     }
 
-    fun cycleRotation() {
+    fun setFrontMirror(on: Boolean) {
         queueEvent {
-            renderer.rotationStep = (renderer.rotationStep + 90) % 360
+            renderer.frontMirror = on
             renderer.dirtyMatrices = true
         }
         requestRender()
@@ -82,7 +108,6 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         super.surfaceDestroyed(holder)
     }
 
-    // ---------------------------------------------------------------- renderer
     private inner class ChainRenderer : Renderer {
 
         private val stMatrix = FloatArray(16)
@@ -92,11 +117,17 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         var texW = 1920
         var texH = 1440
         var sensorOrientation = 90
-        var rotationStep = 0
+        var deviceRotation = 0
+        var previewAspect = 0f
+        var frontMirror = false
         var dirtyMatrices = true
 
         private var w = 1
         private var h = 1
+        private var frameX = 0
+        private var frameY = 0
+        private var frameW = 1
+        private var frameH = 1
 
         private val pGrade = Program(Shaders.QUAD_VS, Shaders.OES_FS)
         private val pBright = Program(Shaders.QUAD_VS, Shaders.BRIGHT_FS)
@@ -113,6 +144,8 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
         private var lookDirty = false
 
         private var look: Look? = null
+        private var filterMode = 0
+        private var filterStrength = 1f
         private var lutLoadedFor: String? = null
         private var captureRequested = false
 
@@ -141,11 +174,6 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             if (width <= 0 || height <= 0) return
             w = width
             h = height
-            fboGrade.alloc(w, h)
-            fboBright.alloc(w / 2, h / 2)
-            fboHaloA.alloc(w / 2, h / 2)
-            fboHaloB.alloc(w / 2, h / 2)
-            fboOut.alloc(w, h)
             dirtyMatrices = true
         }
 
@@ -167,9 +195,15 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             pComposite.free()
         }
 
-        // ------------------------------------------------------------ look state
-        fun setLook(newLook: Look?, lutBytes: ByteArray?) {
-            look = newLook
+        fun setLook(
+            newLook: Look?,
+            lutBytes: ByteArray?,
+            filter: CameraFilter,
+            strength: Float
+        ) {
+            look = newLook?.withFilter(filter, strength)
+            filterMode = filter.shaderMode
+            filterStrength = strength.coerceIn(0f, 1f)
             if (newLook?.lutPath != lutLoadedFor) {
                 lutLoadedFor = newLook?.lutPath
                 if (lutBytes != null) {
@@ -191,10 +225,14 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             GLES30.glGenTextures(1, t, 0)
             oesTex = t[0]
             GLES30.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oesTex)
-            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
-            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES,
+                GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES,
+                GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES,
+                GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES,
+                GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
 
             val st = SurfaceTexture(oesTex)
             st.setOnFrameAvailableListener { requestRender() }
@@ -213,16 +251,22 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, lutTex)
             GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, px, 0)
             px.recycle()
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
             hasLut = false
             lookDirty = false
         }
 
         private fun uploadLut(bytes: ByteArray) {
-            val bmp = runCatching { BitmapFactory.decodeByteArray(bytes, 0, bytes.size) }.getOrNull()
+            val bmp = runCatching {
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            }.getOrNull()
             if (bmp == null) {
                 makeNeutralLut()
                 return
@@ -234,69 +278,112 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             }
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, lutTex)
             GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bmp, 0)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
             hasLut = bmp.width == 512 && bmp.height == 512
-            if (!hasLut) Log.w(TAG, "LUT " + bmp.width + "x" + bmp.height + " is not a 512x512 atlas")
+            if (!hasLut) Log.w(TAG, "LUT " + bmp.width + "x" + bmp.height + " not 512x512")
             bmp.recycle()
             lookDirty = false
         }
 
-        // -------------------------------------------------------------- matrices
+        private fun targetAspect(): Float =
+            if (previewAspect > 0.05f) previewAspect else w.toFloat() / h.toFloat()
+
+        private fun computeFrame() {
+            val aspect = targetAspect()
+            var fw = w
+            var fh = (w / aspect).toInt()
+            if (fh > h) {
+                fh = h
+                fw = (h * aspect).toInt()
+            }
+            if (fw < 2) fw = 2
+            if (fh < 2) fh = 2
+            frameW = fw
+            frameH = fh
+            frameX = (w - fw) / 2
+            frameY = (h - fh) / 2
+        }
+
+        private var rotC = 1f
+        private var rotS = 0f
+        private var lastAspect = 0f
+
+        private fun rotationDeg(): Int {
+            val base = if (frontMirror) sensorOrientation + deviceRotation
+            else sensorOrientation - deviceRotation
+            return ((base + ROT_FIX) % 360 + 360) % 360
+        }
+
+        /**
+         * Aspect of the picture as it comes out of the shader with the whole
+         * texture visible. SurfaceTexture's own matrix may already rotate the
+         * buffer by the sensor orientation, so guessing from the extra rotation
+         * alone gives the wrong ratio (that was the stretch). Instead push the
+         * two output axes through rotation and uST and measure them in pixels.
+         */
+        private fun sourceAspect(): Float {
+            val tw = texW.toFloat()
+            val th = texH.toFloat()
+            val ax = axisLen(rotC, rotS, tw, th)
+            val ay = axisLen(-rotS, rotC, tw, th)
+            val a = if (ax > 1e-4f && ay > 1e-4f) ax / ay else tw / th
+            if (Math.abs(a - lastAspect) > 0.001f) {
+                lastAspect = a
+                Log.i(TAG, "content aspect " + a + " tex " + texW + "x" + texH +
+                    " rot " + rotationDeg())
+            }
+            return a
+        }
+
+        private fun axisLen(px: Float, py: Float, tw: Float, th: Float): Float {
+            val u = (stMatrix[0] * px + stMatrix[4] * py) * tw
+            val v = (stMatrix[1] * px + stMatrix[5] * py) * th
+            return Math.sqrt((u * u + v * v).toDouble()).toFloat()
+        }
+
         private fun recomputeMatrices() {
-            val deg = ((sensorOrientation + rotationStep) % 360 + 360) % 360
-            val rad = Math.toRadians(deg.toDouble())
+            val rad = Math.toRadians(rotationDeg().toDouble())
             val c = Math.cos(rad).toFloat()
-            val s = Math.sin(rad).toFloat()
-            val tx = 0.5f - 0.5f * c + 0.5f * s
-            val ty = 0.5f - 0.5f * s - 0.5f * c
-            rotMatrix[0] = c
-            rotMatrix[1] = s
+            val sn = Math.sin(rad).toFloat()
+            rotC = c
+            rotS = sn
+            // p = R * (m * v) + t, rotated about the centre; m flips x for the
+            // front camera so the selfie preview is a mirror.
+            val mx = if (frontMirror) -1f else 1f
+            val a = c * mx
+            val b = sn * mx
+            val tx = 0.5f - 0.5f * (c - sn) + (if (frontMirror) c else 0f)
+            val ty = 0.5f - 0.5f * (sn + c) + (if (frontMirror) sn else 0f)
+            rotMatrix[0] = a
+            rotMatrix[1] = b
             rotMatrix[2] = 0f
-            rotMatrix[3] = -s
+            rotMatrix[3] = -sn
             rotMatrix[4] = c
             rotMatrix[5] = 0f
             rotMatrix[6] = tx
             rotMatrix[7] = ty
             rotMatrix[8] = 1f
-
-            val sideways = deg == 90 || deg == 270
-            val spanW = (if (sideways) h else w).toFloat()
-            val spanH = (if (sideways) w else h).toFloat()
-            val kx = spanW / texW.toFloat()
-            val ky = spanH / texH.toFloat()
-            val k = maxOf(kx, ky, 0.0001f)
-            cover[0] = kx / k
-            cover[1] = ky / k
+            cover[0] = 1f
+            cover[1] = 1f
         }
 
-        // ----------------------------------------------------------------- frame
-        override fun onDrawFrame(gl: GL10?) {
-            val st = surfaceTexture ?: return
-            try {
-                st.updateTexImage()
-            } catch (t: Throwable) {
-                return
-            }
-            st.getTransformMatrix(stMatrix)
+        /** Renders grade, halation and composite into fboOut at vw x vh. */
+        private fun drawChain(vw: Int, vh: Int, vx: Int, vy: Int, lk: Look) {
+            fboGrade.alloc(vw, vh)
+            fboBright.alloc(vw / 2, vh / 2)
+            fboHaloA.alloc(vw / 2, vh / 2)
+            fboHaloB.alloc(vw / 2, vh / 2)
+            fboOut.alloc(vw, vh)
 
-            if (lookDirty && pendingLut != null) {
-                uploadLut(pendingLut!!)
-                pendingLut = null
-            }
-            if (dirtyMatrices) {
-                recomputeMatrices()
-                dirtyMatrices = false
-            }
-            if (w <= 1 || h <= 1) return
-
-            val lk = look ?: Look.NEUTRAL
-
-            // pass 1 - sensor + grade + LUT
             fboGrade.bind()
-            GLES30.glViewport(0, 0, w, h)
+            GLES30.glViewport(0, 0, vw, vh)
             pGrade.use()
             pGrade.mat3("uRot", rotMatrix)
             pGrade.mat4("uST", stMatrix)
@@ -310,40 +397,39 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             pGrade.f("uSaturation", lk.saturation)
             pGrade.f("uWarmth", lk.warmth)
             pGrade.f("uFade", lk.fade)
+            pGrade.i("uFilterMode", filterMode)
+            pGrade.f("uFilterStrength", filterStrength)
             drawQuad()
 
-            // pass 2 - bright pass
             fboBright.bind()
-            GLES30.glViewport(0, 0, w / 2, h / 2)
+            GLES30.glViewport(0, 0, vw / 2, vh / 2)
             pBright.use()
             pBright.tex("uImage", fboGrade.tex, GLES30.GL_TEXTURE_2D, 0)
             pBright.f("uThreshold", lk.halationThreshold)
             pBright.vec3("uTint", lk.halationTint)
             drawQuad()
 
-            // pass 3/4 - separable gaussian
-            val radius = (1.5f + lk.halationAmount * 6.0f) / (w / 2f)
+            val radius = (1.5f + lk.halationAmount * 6.0f) / (vw / 2f)
             fboHaloA.bind()
-            GLES30.glViewport(0, 0, w / 2, h / 2)
+            GLES30.glViewport(0, 0, vw / 2, vh / 2)
             pBlur.use()
             pBlur.tex("uImage", fboBright.tex, GLES30.GL_TEXTURE_2D, 0)
             pBlur.vec2("uDir", floatArrayOf(radius, 0f))
             drawQuad()
 
             fboHaloB.bind()
-            GLES30.glViewport(0, 0, w / 2, h / 2)
+            GLES30.glViewport(0, 0, vw / 2, vh / 2)
             pBlur.use()
             pBlur.tex("uImage", fboHaloA.tex, GLES30.GL_TEXTURE_2D, 0)
-            pBlur.vec2("uDir", floatArrayOf(0f, radius * (w.toFloat() / h.toFloat())))
+            pBlur.vec2("uDir", floatArrayOf(0f, radius * (vw.toFloat() / vh.toFloat())))
             drawQuad()
 
-            // pass 5 - composite
             fboOut.bind()
-            GLES30.glViewport(0, 0, w, h)
+            GLES30.glViewport(0, 0, vw, vh)
             pComposite.use()
             pComposite.tex("uSharp", fboGrade.tex, GLES30.GL_TEXTURE_2D, 0)
             pComposite.tex("uHalo", fboHaloB.tex, GLES30.GL_TEXTURE_2D, 1)
-            pComposite.vec2("uTexel", floatArrayOf(1f / w, 1f / h))
+            pComposite.vec2("uTexel", floatArrayOf(1f / vw, 1f / vh))
             pComposite.f("uHalation", lk.halationAmount)
             pComposite.f("uGrain", lk.grainAmount)
             pComposite.f("uGrainSize", lk.grainSize)
@@ -352,50 +438,143 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             pComposite.f("uVigOuter", lk.vigOuter)
             pComposite.f("uDispersion", lk.dispersion)
             pComposite.f("uSoftness", lk.softness)
-            pComposite.f("uAspect", w.toFloat() / h.toFloat())
+            pComposite.f("uAspect", vw.toFloat() / vh.toFloat())
             pComposite.f("uTime", (System.nanoTime() % 1000000000L) / 55000000f)
             drawQuad()
+        }
 
-            // present, 1:1
+        override fun onDrawFrame(gl: GL10?) {
+            val st = surfaceTexture ?: return
+            try {
+                st.updateTexImage()
+            } catch (t: Throwable) {
+                return
+            }
+            st.getTransformMatrix(stMatrix)
+
+            if (lookDirty && pendingLut != null) {
+                uploadLut(pendingLut!!)
+                pendingLut = null
+            }
+            if (w <= 1 || h <= 1) return
+
+            recomputeMatrices()
+            val srcA = sourceAspect()
+            val vA = w.toFloat() / h.toFloat()
+            var fw = w
+            var fh = Math.round(w / srcA)
+            if (fh < h) {
+                fh = h
+                fw = Math.round(h * srcA)
+            }
+            frameW = fw
+            frameH = fh
+            frameX = 0
+            frameY = 0
+            dirtyMatrices = false
+
+            val lk = look ?: Look.NEUTRAL
+
+            drawChain(frameW, frameH, frameX, frameY, lk)
+
+            GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
+            GLES30.glViewport(0, 0, w, h)
+            GLES30.glClearColor(0f, 0f, 0f, 1f)
+            GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT)
+            var cropW = frameW
+            var cropH = frameH
+            if (frameW.toFloat() / frameH < vA) {
+                cropW = frameW
+                cropH = Math.round(frameW / vA)
+            } else {
+                cropW = Math.round(frameH * vA)
+                cropH = frameH
+            }
+            if (cropW < 8) cropW = 8
+            if (cropH < 8) cropH = 8
+            if (cropW > frameW) cropW = frameW
+            if (cropH > frameH) cropH = frameH
+            val cropX = (frameW - cropW) / 2
+            val cropY = (frameH - cropH) / 2
             GLES30.glBindFramebuffer(GLES30.GL_READ_FRAMEBUFFER, fboOut.fbo)
             GLES30.glBindFramebuffer(GLES30.GL_DRAW_FRAMEBUFFER, 0)
-            GLES30.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h,
-                GLES30.GL_COLOR_BUFFER_BIT, GLES30.GL_NEAREST)
+            GLES30.glBlitFramebuffer(cropX, cropY, cropX + cropW, cropY + cropH,
+                0, 0, w, h,
+                GLES30.GL_COLOR_BUFFER_BIT, GLES30.GL_LINEAR)
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
 
             if (captureRequested) {
                 captureRequested = false
-                readStill()
+                captureStill(lk)
             }
         }
 
-        private fun readStill() {
-            val buf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.nativeOrder())
+        /**
+         * Re-renders the chain at a size taken from the selected aspect and reads
+         * it back, so the file has the chosen ratio at full detail.
+         */
+        private fun captureStill(lk: Look) {
+            val aspect = targetAspect()
+            val longSide = 1920
+            val srcA = sourceAspect()
+            var sw: Int
+            var sh: Int
+            if (srcA <= 1f) {
+                sh = longSide
+                sw = Math.round(longSide * srcA)
+            } else {
+                sw = longSide
+                sh = Math.round(longSide / srcA)
+            }
+            if (sw < 8) sw = 8
+            if (sh < 8) sh = 8
+
+            var cw = sw
+            var ch = sh
+            if (sw.toFloat() / sh < aspect) {
+                cw = sw
+                ch = Math.round(sw / aspect)
+            } else {
+                cw = Math.round(sh * aspect)
+                ch = sh
+            }
+            if (cw < 8) cw = 8
+            if (ch < 8) ch = 8
+            if (cw > sw) cw = sw
+            if (ch > sh) ch = sh
+            val cropX = (sw - cw) / 2
+            val cropY = (sh - ch) / 2
+
+            drawChain(sw, sh, 0, 0, lk)
+
+            val buf = ByteBuffer.allocateDirect(cw * ch * 4).order(ByteOrder.nativeOrder())
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fboOut.fbo)
-            GLES30.glReadPixels(0, 0, w, h, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, buf)
+            GLES30.glReadPixels(cropX, cropY, cw, ch,
+                GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, buf)
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
             buf.rewind()
-            val px = IntArray(w * h)
-            for (y in 0 until h) {
-                for (x in 0 until w) {
+
+            val px = IntArray(cw * ch)
+            for (y in 0 until ch) {
+                for (x in 0 until cw) {
                     val r = buf.get().toInt() and 0xFF
                     val g = buf.get().toInt() and 0xFF
                     val b = buf.get().toInt() and 0xFF
                     val a = buf.get().toInt() and 0xFF
-                    px[(h - 1 - y) * w + x] = (a shl 24) or (r shl 16) or (g shl 8) or b
+                    px[(ch - 1 - y) * cw + x] = (a shl 24) or (r shl 16) or (g shl 8) or b
                 }
             }
-            val bmp = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+            val bmp = Bitmap.createBitmap(px, cw, ch, Bitmap.Config.ARGB_8888)
             post { callbacks?.onCapture(bmp) }
         }
 
-        // ------------------------------------------------------------ gl helpers
         private fun buildQuad(): Int {
             val verts = floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)
             val b = IntArray(1)
             GLES30.glGenBuffers(1, b, 0)
             GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, b[0])
-            val fb = ByteBuffer.allocateDirect(verts.size * 4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+            val fb = ByteBuffer.allocateDirect(verts.size * 4)
+                .order(ByteOrder.nativeOrder()).asFloatBuffer()
             fb.put(verts).position(0)
             GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, verts.size * 4, fb, GLES30.GL_STATIC_DRAW)
             return b[0]
@@ -427,18 +606,22 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, tex)
             GLES30.glTexImage2D(GLES30.GL_TEXTURE_2D, 0, GLES30.GL_RGBA8, w, h, 0,
                 GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, null)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
-            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,
+                GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
             val f = IntArray(1)
             GLES30.glGenFramebuffers(1, f, 0)
             fbo = f[0]
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-            GLES30.glFramebufferTexture2D(GLES30.GL_FRAMEBUFFER, GLES30.GL_COLOR_ATTACHMENT0,
-                GLES30.GL_TEXTURE_2D, tex, 0)
+            GLES30.glFramebufferTexture2D(GLES30.GL_FRAMEBUFFER,
+                GLES30.GL_COLOR_ATTACHMENT0, GLES30.GL_TEXTURE_2D, tex, 0)
             val status = GLES30.glCheckFramebufferStatus(GLES30.GL_FRAMEBUFFER)
-            if (status != GLES30.GL_FRAMEBUFFER_COMPLETE) Log.w(TAG, "FBO incomplete: $status")
+            if (status != GLES30.GL_FRAMEBUFFER_COMPLETE) Log.w(TAG, "FBO incomplete: " + status)
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
         }
 
@@ -519,6 +702,11 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
             if (l >= 0) GLES30.glUniform1f(l, v)
         }
 
+        fun i(name: String, v: Int) {
+            val l = loc(name)
+            if (l >= 0) GLES30.glUniform1i(l, v)
+        }
+
         fun vec2(name: String, v: FloatArray) {
             val l = loc(name)
             if (l >= 0) GLES30.glUniform2f(l, v[0], v[1])
@@ -549,5 +737,8 @@ class GlCameraView(context: Context) : GLSurfaceView(context) {
 
     companion object {
         private const val TAG = "OpenFilm/GL"
+        // Added to the computed angle. 270 is correct on this device; 0, 90 or
+        // 180 if the preview ever comes out rotated elsewhere.
+        private const val ROT_FIX = 270
     }
 }
