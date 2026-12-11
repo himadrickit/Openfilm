@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "INST_W",
+ "name": "INST W",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/INST_W.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_inst_w.png",
+  "lutIntensity": 0.892,
+  "softness": 0.212,
+  "grain": {
+   "amount": 0.338,
+   "size": 1.3
+  },
+  "halation": {
+   "amount": 0.44,
+   "threshold": 0.68,
+   "tint": [
+    1.0,
+    0.88,
+    0.78
+   ]
+  },
+  "vignette": {
+   "amount": 0.478,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.115
+ },
+ "about": "Polaroid captures our youth, inspired by wide-format instant photography. It supports photo mode only, with wide and square formats, various filters, and types of photo paper. More filters and papers will be available in the future. Hurry and press the shutter to find your style!"
+}

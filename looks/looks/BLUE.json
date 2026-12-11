@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "BLUE",
+ "name": "BLUE",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/BLUE.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_blue.png",
+  "lutIntensity": 0.846,
+  "softness": 0.047,
+  "grain": {
+   "amount": 0.208,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.107,
+   "threshold": 0.8,
+   "tint": [
+    0.9,
+    0.97,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.282,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.043
+ },
+ "about": "Inspired by the classic flashback film camera, BLUE features a unique blue-and-white filter. It delivers a clean, detached aesthetic with a subtle balance of low contrast and low saturation. The blue-tinted white tones instantly purify the frame, creating a cool film texture that is perfect for cool-toned portraits."
+}

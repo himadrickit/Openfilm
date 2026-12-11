@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "U7040",
+ "name": "U7040",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/U7040.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_u7040.png",
+  "lutIntensity": 0.891,
+  "softness": 0.049,
+  "grain": {
+   "amount": 0.282,
+   "size": 1.05
+  },
+  "halation": {
+   "amount": 0.257,
+   "threshold": 0.76,
+   "tint": [
+    1.0,
+    0.8,
+    0.6
+   ]
+  },
+  "vignette": {
+   "amount": 0.316,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.113
+ },
+ "about": "The camera has a retro color and excellent blue performance. It has an old-fashioned grainy texture and hazy feeling, showing a warm Japanese drama atmosphere, and is especially suitable for winter shooting."
+}

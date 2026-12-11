@@ -1,0 +1,68 @@
+{
+ "schema": 1,
+ "id": "IXUS95",
+ "name": "IXUS95",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/IXUS95.png",
+ "chain": [
+  "grain",
+  "motion",
+  "lut"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/ixus95is_filter.jpg",
+  "lutIntensity": 1.0,
+  "softness": 0.0,
+  "grain": {
+   "amount": 0.09,
+   "size": 0.09
+  },
+  "halation": {
+   "amount": 0.0,
+   "threshold": 0.78,
+   "tint": [
+    1.0,
+    0.6,
+    0.45
+   ]
+  },
+  "vignette": {
+   "amount": 0.0,
+   "inner": 0.28,
+   "outer": 0.75
+  },
+  "dispersion": 0.0
+ },
+ "about": "This camera is inspired by the Canon IXUS 95IS camera, simulating the warm yellow tones of its sunset mode. The dark part is orange-red, giving the image a vintage film feel, good for shooting indoor still life, street scenes and sunsets.",
+ "exposure": -0.113,
+ "contrast": 1.278,
+ "saturation": 0.778,
+ "warmth": 0.208,
+ "fade": 0.0,
+ "softness": 0.0,
+ "dispersion": 0.0,
+ "grain": {
+  "amount": 0.5,
+  "size": 1.0
+ },
+ "vignette": {
+  "amount": 0.507,
+  "inner": 0.35,
+  "outer": 0.95
+ },
+ "halation": {
+  "amount": 0.13,
+  "threshold": 0.75,
+  "tint": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "lutIntensity": 0.0
+}

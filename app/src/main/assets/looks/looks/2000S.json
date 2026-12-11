@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "2000S",
+ "name": "2000S",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/2000S.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_2000s.png",
+  "lutIntensity": 0.88,
+  "softness": 0.112,
+  "grain": {
+   "amount": 0.431,
+   "size": 1.2
+  },
+  "halation": {
+   "amount": 0.396,
+   "threshold": 0.72,
+   "tint": [
+    1.0,
+    0.78,
+    0.58
+   ]
+  },
+  "vignette": {
+   "amount": 0.496,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.202
+ },
+ "about": "It pays tribute to the button phones of the millennium era: 480P low-definition image quality, coarse chromatic noise, overexposure and distortion effect, suitable for outdoor scenery, portraits, and food. Equipped with a new timestamp style and an interface that emulates the old phones."
+}

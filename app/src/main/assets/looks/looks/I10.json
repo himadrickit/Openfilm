@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "I10",
+ "name": "I10",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/I10.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_i10.png",
+  "lutIntensity": 0.789,
+  "softness": 0.044,
+  "grain": {
+   "amount": 0.225,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.162,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.226,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.052
+ },
+ "about": "The color tone tends to be warm yellow, with blue and red particularly vibrant; it has a delicate grainy texture and just the right amount of vignetting, which can present a retro film vibe. Suitable for shooting street scenes and landscapes in daylight."
+}

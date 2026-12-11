@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "IXUS210",
+ "name": "IXUS210",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/IXUS210.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_ixus210.png",
+  "lutIntensity": 0.809,
+  "softness": 0.051,
+  "grain": {
+   "amount": 0.242,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.186,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.23,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.041
+ },
+ "about": "Dual-filter camera, with a gentle retro film feel: The \"Cinematic\" filter uses classic yellow-green tones and delicate noise, giving the photos a cinematic narrative; The \"Aura\" filter uses fresh green tones and hazy film soft light, capturing the glowing spring and summer."
+}

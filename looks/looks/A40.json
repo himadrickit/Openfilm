@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "A40",
+ "name": "A40",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/A40.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_a40.png",
+  "lutIntensity": 0.869,
+  "softness": 0.099,
+  "grain": {
+   "amount": 0.289,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.271,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.325,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.088
+ },
+ "about": "This camera is inspired by the Samsung A40 camera. It has a romantic and gentle pink-purple tone like the evening sunset and delicate hazy soft light, and the highlights are magenta, adding a dreamy feel to the picture, suitable for portraits and flowers."
+}

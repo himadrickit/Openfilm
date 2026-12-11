@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "M10",
+ "name": "M10",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/M10.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_m10.png",
+  "lutIntensity": 0.865,
+  "softness": 0.086,
+  "grain": {
+   "amount": 0.276,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.262,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.274,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.062
+ },
+ "about": "Inspired by Leica's legendary Monochrom black and white digital camera, it presents rich details and clear picture quality. Try this camera to paint with light."
+}

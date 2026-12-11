@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "id": "ORIGINAL",
+ "name": "ORIGINAL",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/ORIGINAL.png",
+ "chain": [],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": null,
+  "lutIntensity": 0.0,
+  "softness": 0.0,
+  "grain": {
+   "amount": 0.04,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.0,
+   "threshold": 0.8,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.0,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.0
+ }
+}

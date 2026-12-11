@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "ORIGINAL_R",
+ "name": "Original R",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/ORIGINAL_R.png",
+ "chain": [],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": null,
+  "lutIntensity": 0.0,
+  "softness": 0.0,
+  "grain": {
+   "amount": 0.04,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.0,
+   "threshold": 0.8,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.0,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.0
+ },
+ "about": "This camera features a low-key retro digicam texture with soft, slightly dark lighting and a hazy, skin-smoothing effect. Its natural colors retain real layers, making it ideal for portraits, still life, and street scenes, gently unifying color tones without losing detail."
+}

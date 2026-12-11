@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "HDC",
+ "name": "HDC",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/HDC.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_hdc.png",
+  "lutIntensity": 0.873,
+  "softness": 0.074,
+  "grain": {
+   "amount": 0.319,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.258,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.276,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.091
+ },
+ "about": "This camera features a vintage color tone and rough noise effect, reminiscent of old movies. After recording, it generates a low frame rate video with 4 frames per second, creating a unique sense of jumps and suitable for daily life recording. It also comes with an exclusive camera body skin, inspired by the Hitachi HDC1 camera released in 2000, to recreate the shooting experience of the millenniu"
+}

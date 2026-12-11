@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "SL400",
+ "name": "SL400",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/SL400.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_sl400.png",
+  "lutIntensity": 0.826,
+  "softness": 0.086,
+  "grain": {
+   "amount": 0.326,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.255,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.308,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.096
+ },
+ "about": "This spring-themed camera is inspired by the Kyocera SL400R camera released in 2004. The creamy pink hue and hazy glow are perfect for landscapes and portraits. Let's write a hymn for spring."
+}

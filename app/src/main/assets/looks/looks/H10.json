@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "H10",
+ "name": "H10",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/H10.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_h10.png",
+  "lutIntensity": 0.802,
+  "softness": 0.045,
+  "grain": {
+   "amount": 0.25,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.21,
+   "threshold": 0.77,
+   "tint": [
+    1.0,
+    0.85,
+    0.9
+   ]
+  },
+  "vignette": {
+   "amount": 0.239,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.064
+ },
+ "about": "This camera is specially designed for shooting night portraits and urban night scenes, with bright colors, strong black and yellow contrast, and good preservation of dark details. When shooting portraits, we recommend that you turn on the flash, which wil make skin tones better."
+}

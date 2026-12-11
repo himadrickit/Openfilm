@@ -1,0 +1,586 @@
+{
+ "schema": 1,
+ "app": "OpenFilm",
+ "count": 55,
+ "looks": [
+  {
+   "id": "ORIGINAL",
+   "name": "ORIGINAL",
+   "cover": "cover/ORIGINAL.png",
+   "lut": null,
+   "chain": []
+  },
+  {
+   "id": "m532",
+   "name": "M532",
+   "cover": "cover/m532.png",
+   "lut": "lut/kodakm532_filter.jpg",
+   "chain": [
+    "blur",
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "IXUS95",
+   "name": "IXUS95",
+   "cover": "cover/IXUS95.png",
+   "lut": "lut/ixus95is_filter.jpg",
+   "chain": [
+    "grain",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "U300",
+   "name": "U300",
+   "cover": "cover/U300.png",
+   "lut": "lut/olympusu300_filter.jpg",
+   "chain": [
+    "grain",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "Z30",
+   "name": "Z30",
+   "cover": "cover/Z30.png",
+   "lut": "lut/fujiz30_filter.jpg",
+   "chain": [
+    "grain",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "A40",
+   "name": "A40",
+   "cover": "cover/A40.png",
+   "lut": "lut/gen_a40.png",
+   "chain": [
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "LX5",
+   "name": "LX5",
+   "cover": "cover/LX5.png",
+   "lut": "lut/gen_lx5.png",
+   "chain": [
+    "detail",
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "A2300",
+   "name": "A2300",
+   "cover": "cover/A2300.png",
+   "lut": "lut/gen_a2300.png",
+   "chain": [
+    "detail",
+    "soft",
+    "lut"
+   ]
+  },
+  {
+   "id": "CX733",
+   "name": "CX733",
+   "cover": "cover/CX733.png",
+   "lut": "lut/gen_cx733.png",
+   "chain": [
+    "lut",
+    "detail"
+   ]
+  },
+  {
+   "id": "IXUS70",
+   "name": "IXUS70",
+   "cover": "cover/IXUS70.png",
+   "lut": "lut/gen_ixus70.png",
+   "chain": [
+    "blur",
+    "lut"
+   ]
+  },
+  {
+   "id": "FE402",
+   "name": "FE402",
+   "cover": "cover/FE402.png",
+   "lut": "lut/gen_fe402.png",
+   "chain": [
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "T90",
+   "name": "T90",
+   "cover": "cover/T90.png",
+   "lut": "lut/gen_t90.png",
+   "chain": [
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "F410",
+   "name": "F410",
+   "cover": "cover/F410.png",
+   "lut": "lut/gen_f410.png",
+   "chain": [
+    "lut"
+   ]
+  },
+  {
+   "id": "C123",
+   "name": "C123",
+   "cover": "cover/C123.png",
+   "lut": "lut/gen_c123.png",
+   "chain": [
+    "lut"
+   ]
+  },
+  {
+   "id": "DC210",
+   "name": "DC210",
+   "cover": "cover/DC210.png",
+   "lut": "lut/gen_dc210.png",
+   "chain": [
+    "exposure",
+    "blur",
+    "grain",
+    "soft",
+    "lut"
+   ]
+  },
+  {
+   "id": "F71",
+   "name": "F71",
+   "cover": "cover/F71.png",
+   "lut": "lut/gen_f71.png",
+   "chain": [
+    "blur",
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "XS3",
+   "name": "XS3",
+   "cover": "cover/XS3.png",
+   "lut": "lut/gen_xs3.png",
+   "chain": [
+    "lut"
+   ]
+  },
+  {
+   "id": "H10",
+   "name": "H10",
+   "cover": "cover/H10.png",
+   "lut": "lut/gen_h10.png",
+   "chain": [
+    "lut"
+   ]
+  },
+  {
+   "id": "DCR",
+   "name": "DCR",
+   "cover": "cover/DCR.png",
+   "lut": "lut/gen_dcr.png",
+   "chain": [
+    "grain",
+    "dispersion",
+    "motion",
+    "soft",
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "M10",
+   "name": "M10",
+   "cover": "cover/M10.png",
+   "lut": "lut/gen_m10.png",
+   "chain": [
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "A620",
+   "name": "A620",
+   "cover": "cover/A620.png",
+   "lut": "lut/a620_filter.jpg",
+   "chain": [
+    "detail",
+    "grain",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "I10",
+   "name": "I10",
+   "cover": "cover/I10.png",
+   "lut": "lut/gen_i10.png",
+   "chain": [
+    "vignette",
+    "detail",
+    "grain",
+    "lut"
+   ]
+  },
+  {
+   "id": "N23",
+   "name": "N23",
+   "cover": "cover/N23.png",
+   "lut": "lut/gen_n23.png",
+   "chain": [
+    "vignette",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "WG1",
+   "name": "WG1",
+   "cover": "cover/WG1.png",
+   "lut": "lut/gen_wg1.png",
+   "chain": [
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "SL400",
+   "name": "SL400",
+   "cover": "cover/SL400.png",
+   "lut": "lut/gen_sl400.png",
+   "chain": [
+    "lut",
+    "detail",
+    "corner",
+    "grain"
+   ]
+  },
+  {
+   "id": "GR",
+   "name": "GR",
+   "cover": "cover/GR.png",
+   "lut": "lut/gen_gr.png",
+   "chain": [
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "ORIGINAL2",
+   "name": "ORIGINAL2",
+   "cover": "cover/ORIGINAL2.png",
+   "lut": null,
+   "chain": [
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "HDC",
+   "name": "HDC",
+   "cover": "cover/HDC.png",
+   "lut": "lut/gen_hdc.png",
+   "chain": [
+    "blur",
+    "detail",
+    "motion",
+    "lut"
+   ]
+  },
+  {
+   "id": "ZR1500",
+   "name": "ZR1500",
+   "cover": "cover/ZR1500.png",
+   "lut": "lut/gen_zr1500.png",
+   "chain": [
+    "detail",
+    "dispersion",
+    "rgbShift",
+    "lut"
+   ]
+  },
+  {
+   "id": "NX",
+   "name": "NX",
+   "cover": "cover/NX.png",
+   "lut": "lut/gen_nx.png",
+   "chain": [
+    "detail",
+    "motion",
+    "exposure",
+    "glow",
+    "lut"
+   ]
+  },
+  {
+   "id": "IXUS210",
+   "name": "IXUS210",
+   "cover": "cover/IXUS210.png",
+   "lut": "lut/gen_ixus210.png",
+   "chain": [
+    "lut",
+    "blur"
+   ]
+  },
+  {
+   "id": "2000S",
+   "name": "2000S",
+   "cover": "cover/2000S.png",
+   "lut": "lut/gen_2000s.png",
+   "chain": [
+    "glow",
+    "dispersion",
+    "detail"
+   ]
+  },
+  {
+   "id": "MG330",
+   "name": "MG330",
+   "cover": "cover/MG330.png",
+   "lut": "lut/gen_mg330.png",
+   "chain": [
+    "lut",
+    "detail",
+    "dispersion",
+    "motion"
+   ]
+  },
+  {
+   "id": "INST",
+   "name": "INST E",
+   "cover": "cover/INST.png",
+   "lut": "lut/gen_inst.png",
+   "chain": [
+    "blur",
+    "vignette",
+    "grain",
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "XG",
+   "name": "XG",
+   "cover": "cover/XG.png",
+   "lut": "lut/gen_xg.png",
+   "chain": [
+    "grain",
+    "detail",
+    "lut"
+   ]
+  },
+  {
+   "id": "SIPIC",
+   "name": "SIPIC",
+   "cover": "cover/SIPIC.png",
+   "lut": "lut/gen_sipic.png",
+   "chain": [
+    "lut",
+    "glow",
+    "soft"
+   ]
+  },
+  {
+   "id": "F100",
+   "name": "F100",
+   "cover": "cover/F100.png",
+   "lut": "lut/gen_f100.png",
+   "chain": [
+    "grain",
+    "detail",
+    "halation",
+    "vignette",
+    "corner",
+    "lut"
+   ]
+  },
+  {
+   "id": "BOOTH",
+   "name": "BOOTH",
+   "cover": "cover/BOOTH.png",
+   "lut": "lut/gen_booth.png",
+   "chain": []
+  },
+  {
+   "id": "Z50",
+   "name": "Z50",
+   "cover": "cover/Z50.png",
+   "lut": "lut/gen_z50.png",
+   "chain": [
+    "lut",
+    "glow",
+    "halation",
+    "corner",
+    "detail"
+   ]
+  },
+  {
+   "id": "INST_W",
+   "name": "INST W",
+   "cover": "cover/INST_W.png",
+   "lut": "lut/gen_inst_w.png",
+   "chain": []
+  },
+  {
+   "id": "U7040",
+   "name": "U7040",
+   "cover": "cover/U7040.png",
+   "lut": "lut/gen_u7040.png",
+   "chain": [
+    "lut",
+    "blur",
+    "halation",
+    "detail",
+    "glow",
+    "grain",
+    "corner",
+    "vignette"
+   ]
+  },
+  {
+   "id": "BIG_SHOT",
+   "name": "BIGSHOT",
+   "cover": "cover/BIG_SHOT.png",
+   "lut": "lut/gen_big_shot.png",
+   "chain": []
+  },
+  {
+   "id": "XS10",
+   "name": "XSR",
+   "cover": "cover/XS10.png",
+   "lut": "lut/gen_xs10.png",
+   "chain": [
+    "lut",
+    "corner"
+   ]
+  },
+  {
+   "id": "DISPO",
+   "name": "DISPO F",
+   "cover": "cover/DISPO.png",
+   "lut": "lut/gen_dispo.png",
+   "chain": []
+  },
+  {
+   "id": "U400",
+   "name": "U400",
+   "cover": "cover/U400.png",
+   "lut": "lut/gen_u400.png",
+   "chain": [
+    "lut",
+    "glow",
+    "rgbShift",
+    "detail"
+   ]
+  },
+  {
+   "id": "ORIGINAL_R",
+   "name": "Original R",
+   "cover": "cover/ORIGINAL_R.png",
+   "lut": null,
+   "chain": [
+    "lut",
+    "dispersion",
+    "halation",
+    "detail"
+   ]
+  },
+  {
+   "id": "DISPO_K",
+   "name": "DISPO K",
+   "cover": "cover/DISPO_K.png",
+   "lut": "lut/gen_dispo_k.png",
+   "chain": [
+    "lut",
+    "corner",
+    "blur",
+    "detail",
+    "dispersion",
+    "grain"
+   ]
+  },
+  {
+   "id": "V2014",
+   "name": "2014",
+   "cover": "cover/V2014.png",
+   "lut": "lut/gen_v2014.png",
+   "chain": []
+  },
+  {
+   "id": "GRF",
+   "name": "GRF",
+   "cover": "cover/GRF.png",
+   "lut": "lut/gen_grf.png",
+   "chain": []
+  },
+  {
+   "id": "RFC",
+   "name": "RFC",
+   "cover": "cover/RFC.png",
+   "lut": "lut/gen_rfc.png",
+   "chain": [
+    "lut",
+    "detail",
+    "glow",
+    "corner"
+   ]
+  },
+  {
+   "id": "SX70",
+   "name": "SX70",
+   "cover": "cover/SX70.png",
+   "lut": "lut/gen_sx70.png",
+   "chain": []
+  },
+  {
+   "id": "ACTION",
+   "name": "ACTION",
+   "cover": "cover/ACTION.png",
+   "lut": "lut/gen_action.png",
+   "chain": []
+  },
+  {
+   "id": "Y2K",
+   "name": "Y2K",
+   "cover": "cover/Y2K.png",
+   "lut": "lut/gen_y2k.png",
+   "chain": []
+  },
+  {
+   "id": "BLUE",
+   "name": "BLUE",
+   "cover": "cover/BLUE.png",
+   "lut": "lut/gen_blue.png",
+   "chain": [
+    "lut",
+    "blur",
+    "grain"
+   ]
+  },
+  {
+   "id": "GOLD",
+   "name": "GOLD",
+   "cover": "cover/GOLD.png",
+   "lut": "lut/gen_gold.png",
+   "chain": [
+    "blur",
+    "lut",
+    "corner",
+    "vignette",
+    "glow"
+   ]
+  }
+ ]
+}

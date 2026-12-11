@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "F410",
+ "name": "F410",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/F410.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_f410.png",
+  "lutIntensity": 0.804,
+  "softness": 0.049,
+  "grain": {
+   "amount": 0.218,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.172,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.249,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.052
+ },
+ "about": "The camera is rich in color, with a slightly brownish tones and moderate contrast, giving the picture a warm atmosphere, ideal for all scenes."
+}

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "IXUS70",
+ "name": "IXUS70",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/IXUS70.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_ixus70.png",
+  "lutIntensity": 0.84,
+  "softness": 0.066,
+  "grain": {
+   "amount": 0.238,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.201,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.244,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.052
+ },
+ "about": "Inspired by the Canon IXUS70 camera, the camera has a low-fidelity hazy image quality & a slight fade effect. It has  a strong nostalgic atmosphere, suitable for daily shooting."
+}

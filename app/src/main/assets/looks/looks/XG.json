@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "XG",
+ "name": "XG",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/XG.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_xg.png",
+  "lutIntensity": 0.815,
+  "softness": 0.092,
+  "grain": {
+   "amount": 0.323,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.275,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.275,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.078
+ },
+ "about": "Rich film tones paired with coarse grains, suitable for shooting well-lit street scenes, daily life, and flash-lit portraits. Rough in quality, but wonderful in vibe."
+}

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "CX733",
+ "name": "CX733",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/CX733.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_cx733.png",
+  "lutIntensity": 0.852,
+  "softness": 0.081,
+  "grain": {
+   "amount": 0.319,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.298,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.307,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.068
+ },
+ "about": "Inspired by the Kodak CX7330 camera, the photos taken by this camera are filled with low-key soft blue-violet, and the tone is darker, suitable for shooting scenes with blue elements and indoor still life."
+}

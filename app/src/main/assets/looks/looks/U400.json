@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "U400",
+ "name": "U400",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/U400.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_u400.png",
+  "lutIntensity": 0.891,
+  "softness": 0.077,
+  "grain": {
+   "amount": 0.305,
+   "size": 1.05
+  },
+  "halation": {
+   "amount": 0.258,
+   "threshold": 0.76,
+   "tint": [
+    1.0,
+    0.8,
+    0.6
+   ]
+  },
+  "vignette": {
+   "amount": 0.295,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.095
+ },
+ "about": "Inspired by the Olympus U400, this camera offers polished color effects in a digital style, featuring a yellow-green hue, low contrast, and a bright, mild feel with a digital soft light effect, perfect for capturing vintage atmospheres in parks and old streets on sunny or cloudy days."
+}

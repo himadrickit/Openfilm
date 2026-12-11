@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "DC210",
+ "name": "DC210",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/DC210.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_dc210.png",
+  "lutIntensity": 0.825,
+  "softness": 0.061,
+  "grain": {
+   "amount": 0.24,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.167,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.246,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.06
+ },
+ "about": "Black & white photography abandons complicated colors, extracts the outline and texture of objects, highlights the lights and shadow, and can fully demostrate the mood and atmosphere. This camera can help you easily shoot outstanding black & white images, ideal for street scenes, portraits and buildings."
+}

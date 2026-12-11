@@ -1,0 +1,126 @@
+{
+ "package": "ProCCD.apkm",
+ "cameras": 55,
+ "with_lut": 5,
+ "without_lut": 50,
+ "missing_assets": {
+  "A40": [
+   "lut:Samsunga40_filter.jpg"
+  ],
+  "LX5": [
+   "lut:PanasonicLX5_filter.jpg"
+  ],
+  "A2300": [
+   "lut:canona2300_filter.jpg"
+  ],
+  "CX733": [
+   "lut:cx733_filter.png"
+  ],
+  "IXUS70": [
+   "lut:ixus70_filter.jpg"
+  ],
+  "FE402": [
+   "lut:Olympusfe4020_filter.jpg"
+  ],
+  "T90": [
+   "lut:T90_filter.jpg"
+  ],
+  "F410": [
+   "lut:F410_filter.jpg"
+  ],
+  "C123": [
+   "lut:C123_filter.jpg"
+  ],
+  "DC210": [
+   "lut:DC210_filter.jpg"
+  ],
+  "F71": [
+   "lut:f71_filter.jpg"
+  ],
+  "XS3": [
+   "lut:filter_xs3.jpg"
+  ],
+  "H10": [
+   "lut:h10_filter.jpg"
+  ],
+  "DCR": [
+   "lut:dcr_filter.jpg"
+  ],
+  "M10": [
+   "lut:m10_filter.jpg"
+  ],
+  "I10": [
+   "lut:xmas_filter.jpg"
+  ],
+  "N23": [
+   "lut:n23_filter.jpg"
+  ],
+  "WG1": [
+   "lut:wg1_filter.png"
+  ],
+  "SL400": [
+   "lut:cp200_filter.jpg"
+  ],
+  "GR": [
+   "lut:gr_filter.jpg"
+  ],
+  "ORIGINAL2": [
+   "lut:original2_filter.jpg"
+  ],
+  "HDC": [
+   "lut:hdc_filter.jpg"
+  ],
+  "ZR1500": [
+   "lut:zr1500_filter.jpg"
+  ],
+  "NX": [
+   "lut:nx_filter.jpg"
+  ],
+  "IXUS210": [
+   "lut:ixus210_filter.jpg"
+  ],
+  "MG330": [
+   "lut:mg330_filter.jpg"
+  ],
+  "INST": [
+   "lut:inst_filter.jpg"
+  ],
+  "XG": [
+   "lut:xg_filter.png"
+  ],
+  "SIPIC": [
+   "lut:sipic_filter.png"
+  ],
+  "F100": [
+   "lut:f100_filter.png"
+  ],
+  "Z50": [
+   "lut:z50_filter_night.png"
+  ],
+  "U7040": [
+   "lut:u7040_filter.png"
+  ],
+  "XS10": [
+   "lut:xs10_filter.png"
+  ],
+  "U400": [
+   "lut:u400_filter_cn.png"
+  ],
+  "ORIGINAL_R": [
+   "lut:originalr_filter.png"
+  ],
+  "DISPO_K": [
+   "lut:dispo_k_filter.png"
+  ],
+  "RFC": [
+   "lut:rfc_lut.png"
+  ],
+  "BLUE": [
+   "lut:blue_lut.png"
+  ],
+  "GOLD": [
+   "lut:kodak_filter.png"
+  ]
+ },
+ "note": "LUTs absent from the package are fetched by the original app from its CDN; these looks fall back to parameter-only grading until you supply the cube."
+}

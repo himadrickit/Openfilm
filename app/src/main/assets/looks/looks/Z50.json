@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "Z50",
+ "name": "Z50",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/Z50.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_z50.png",
+  "lutIntensity": 0.828,
+  "softness": 0.071,
+  "grain": {
+   "amount": 0.26,
+   "size": 1.05
+  },
+  "halation": {
+   "amount": 0.246,
+   "threshold": 0.76,
+   "tint": [
+    1.0,
+    0.8,
+    0.6
+   ]
+  },
+  "vignette": {
+   "amount": 0.315,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.101
+ },
+ "about": "This camera is inspired by the Casio Z50 camera, featuring both Day and Night shooting modes. Night mode has stronger exposure for flash portraits in dark settings. The Z50 provides excellent soft light effects with a matte feel, resulting in clear, bright images with lower color saturation, ideal for atmospheric portraits."
+}

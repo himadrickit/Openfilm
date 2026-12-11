@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "T90",
+ "name": "T90",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/T90.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_t90.png",
+  "lutIntensity": 0.804,
+  "softness": 0.057,
+  "grain": {
+   "amount": 0.233,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.191,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.263,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.063
+ },
+ "about": "The camera works well with orange, red, and green colors, and captures the sky with the faded and nostalgic vibe of old photos. It is suitable for a wide range of scenes, including humanistic documentary, landscapes with green elements, and portraits of people."
+}

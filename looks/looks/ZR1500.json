@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "ZR1500",
+ "name": "ZR1500",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/ZR1500.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_zr1500.png",
+  "lutIntensity": 0.754,
+  "softness": 0.104,
+  "grain": {
+   "amount": 0.225,
+   "size": 1.1
+  },
+  "halation": {
+   "amount": 0.127,
+   "threshold": 0.8,
+   "tint": [
+    0.96,
+    1.0,
+    0.98
+   ]
+  },
+  "vignette": {
+   "amount": 0.215,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.039
+ },
+ "about": "The color inspiration emanates from Kodak disposable camera, resulting in a filmic texture with a vintage aesthetic. The hues are rich and vibrant, making it ideal for capturing summer landscapes and cityscapes."
+}

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "BIG_SHOT",
+ "name": "BIGSHOT",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/BIG_SHOT.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_big_shot.png",
+  "lutIntensity": 0.874,
+  "softness": 0.079,
+  "grain": {
+   "amount": 0.287,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.289,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.296,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.089
+ },
+ "about": "Inspired by the Polaroid Big Shot, we have designed this special pack film camera. It mimics the unique experience of peeling apart the film and offers multiple choices of vintage filters and films. It supports both single-shot mode and four-shot mode. We hope that those who love life will experience the joy of instant imaging and capture important moments!"
+}

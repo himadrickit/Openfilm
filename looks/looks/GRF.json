@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "GRF",
+ "name": "GRF",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/GRF.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_grf.png",
+  "lutIntensity": 0.789,
+  "softness": 0.093,
+  "grain": {
+   "amount": 0.219,
+   "size": 1.1
+  },
+  "halation": {
+   "amount": 0.146,
+   "threshold": 0.8,
+   "tint": [
+    0.96,
+    1.0,
+    0.98
+   ]
+  },
+  "vignette": {
+   "amount": 0.226,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.036
+ },
+ "about": "It has two modes: Daily and Warm. Daily offers cool colors with soft highlights and strong greens/blues; Warm shifts to yellowish-green and benefits from flash. Ideal for daily moments and portrait photography."
+}

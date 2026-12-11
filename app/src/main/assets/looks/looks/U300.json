@@ -1,0 +1,68 @@
+{
+ "schema": 1,
+ "id": "U300",
+ "name": "U300",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/U300.png",
+ "chain": [
+  "grain",
+  "motion",
+  "lut"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/olympusu300_filter.jpg",
+  "lutIntensity": 1.0,
+  "softness": 0.0,
+  "grain": {
+   "amount": 0.15,
+   "size": 0.04
+  },
+  "halation": {
+   "amount": 0.0,
+   "threshold": 0.78,
+   "tint": [
+    1.0,
+    0.6,
+    0.45
+   ]
+  },
+  "vignette": {
+   "amount": 0.0,
+   "inner": 0.28,
+   "outer": 0.75
+  },
+  "dispersion": 0.0
+ },
+ "about": "This camera is inspired by Olympus U300, which was also used by the famous director Wong Kar Wai. Its deep blue tone gives the photos a melancholic and cinematic feel. It has excellent color performance for scenes such as sea water and sky, and can also be used to shoot street scenes.",
+ "exposure": -0.187,
+ "contrast": 1.234,
+ "saturation": 0.55,
+ "warmth": 0.09,
+ "fade": 0.0,
+ "softness": 0.0,
+ "dispersion": 0.0,
+ "grain": {
+  "amount": 0.5,
+  "size": 1.0
+ },
+ "vignette": {
+  "amount": 0.85,
+  "inner": 0.35,
+  "outer": 0.95
+ },
+ "halation": {
+  "amount": 0.062,
+  "threshold": 0.75,
+  "tint": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "lutIntensity": 0.0
+}

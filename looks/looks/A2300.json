@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "A2300",
+ "name": "A2300",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/A2300.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_a2300.png",
+  "lutIntensity": 0.818,
+  "softness": 0.048,
+  "grain": {
+   "amount": 0.208,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.173,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.276,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.051
+ },
+ "about": "Inspired by the Canon A2300 camera, this camera produces photos with low contrast and saturation, with a touch of haze and fresh style. Suitable for landscape shots with green and blue elements."
+}

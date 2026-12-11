@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "id": "GOLD",
+ "name": "GOLD",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/GOLD.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_gold.png",
+  "lutIntensity": 0.828,
+  "softness": 0.075,
+  "grain": {
+   "amount": 0.308,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.303,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.293,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.088
+ }
+}

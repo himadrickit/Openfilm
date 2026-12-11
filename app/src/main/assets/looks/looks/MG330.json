@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "MG330",
+ "name": "MG330",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/MG330.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_mg330.png",
+  "lutIntensity": 0.856,
+  "softness": 0.07,
+  "grain": {
+   "amount": 0.312,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.287,
+   "threshold": 0.74,
+   "tint": [
+    1.0,
+    0.72,
+    0.5
+   ]
+  },
+  "vignette": {
+   "amount": 0.296,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.087
+ },
+ "about": "Inspired by the vintage camcorder: with low saturation, gentle blur, and a slight crosshatch effect during movement, enabling your street photography and daily documentation to exude a nostalgic 90s aesthetic."
+}

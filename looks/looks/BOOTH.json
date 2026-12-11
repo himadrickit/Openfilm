@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "BOOTH",
+ "name": "BOOTH",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/BOOTH.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_booth.png",
+  "lutIntensity": 0.866,
+  "softness": 0.21,
+  "grain": {
+   "amount": 0.33,
+   "size": 1.3
+  },
+  "halation": {
+   "amount": 0.461,
+   "threshold": 0.68,
+   "tint": [
+    1.0,
+    0.88,
+    0.78
+   ]
+  },
+  "vignette": {
+   "amount": 0.446,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.14
+ },
+ "about": "This camera is inspired by American retro photo booth cameras, featuring a unique wooden body design, equipped with two filter effects in antique bronze and color, along with various retro photo paper borders. It also allows switching between a four-shot mode and a single shot mode, making it perfect for capturing intimate moments with friends!"
+}

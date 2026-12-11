@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "LX5",
+ "name": "LX5",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/LX5.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_lx5.png",
+  "lutIntensity": 0.813,
+  "softness": 0.111,
+  "grain": {
+   "amount": 0.194,
+   "size": 1.1
+  },
+  "halation": {
+   "amount": 0.14,
+   "threshold": 0.8,
+   "tint": [
+    0.96,
+    1.0,
+    0.98
+   ]
+  },
+  "vignette": {
+   "amount": 0.203,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.041
+ },
+ "about": "This camera pays tribute to the Panasonic LX5 camera, which is known as the \"the best CCD camera in the last generation\". We simulated the unique yellow-green tones and the foggy feel of its nostalgic mode. It has low color contrast and a sense of age, making it suitable for outdoor shooting."
+}

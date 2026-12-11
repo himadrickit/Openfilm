@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "SIPIC",
+ "name": "SIPIC",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/SIPIC.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_sipic.png",
+  "lutIntensity": 0.933,
+  "softness": 0.101,
+  "grain": {
+   "amount": 0.448,
+   "size": 1.2
+  },
+  "halation": {
+   "amount": 0.396,
+   "threshold": 0.72,
+   "tint": [
+    1.0,
+    0.78,
+    0.58
+   ]
+  },
+  "vignette": {
+   "amount": 0.513,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.207
+ },
+ "about": "For cool kids only: featuring a 0.4MP low-resolution camera, it captures images with a vintage color palette, distinctive noise & lofi quality. With a unique glow mode switch, it offers a high-exposure option for a retro look and a moderate-exposure setting for a versatile scene."
+}

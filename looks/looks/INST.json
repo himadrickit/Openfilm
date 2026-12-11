@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "INST",
+ "name": "INST E",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/INST.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_inst.png",
+  "lutIntensity": 0.852,
+  "softness": 0.201,
+  "grain": {
+   "amount": 0.354,
+   "size": 1.3
+  },
+  "halation": {
+   "amount": 0.46,
+   "threshold": 0.68,
+   "tint": [
+    1.0,
+    0.88,
+    0.78
+   ]
+  },
+  "vignette": {
+   "amount": 0.478,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.136
+ },
+ "about": "Precious moments are not just about the film, but also the time we spend together. Introducing our special digital instant camera, the first of its kind in 2024, it comes with a variety of styles of photo paper, perfect for capturing everyday memories. Only supports photo mode."
+}

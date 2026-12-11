@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "WG1",
+ "name": "WG1",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/WG1.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_wg1.png",
+  "lutIntensity": 0.771,
+  "softness": 0.052,
+  "grain": {
+   "amount": 0.238,
+   "size": 1.0
+  },
+  "halation": {
+   "amount": 0.244,
+   "threshold": 0.77,
+   "tint": [
+    1.0,
+    0.85,
+    0.9
+   ]
+  },
+  "vignette": {
+   "amount": 0.278,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.087
+ },
+ "about": "The tone is cool and retro, combined with the hazy and soft low-quality effect of the old digital camera, suitable for portrait shooting and daily snaps."
+}

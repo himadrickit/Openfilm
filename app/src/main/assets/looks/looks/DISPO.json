@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "DISPO",
+ "name": "DISPO F",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/DISPO.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_dispo.png",
+  "lutIntensity": 0.926,
+  "softness": 0.113,
+  "grain": {
+   "amount": 0.474,
+   "size": 1.2
+  },
+  "halation": {
+   "amount": 0.403,
+   "threshold": 0.72,
+   "tint": [
+    1.0,
+    0.78,
+    0.58
+   ]
+  },
+  "vignette": {
+   "amount": 0.496,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.21
+ },
+ "about": "This camera is inspired by disposable film cameras and features two film filters for yellow-green and brown-red colors. The rough color noise enhances the retro film texture. It also has two matching body skins that automatically change with the filter switch, offering an immersive film shooting experience."
+}

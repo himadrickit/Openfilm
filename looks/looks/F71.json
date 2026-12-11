@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "F71",
+ "name": "F71",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/F71.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_f71.png",
+  "lutIntensity": 0.829,
+  "softness": 0.035,
+  "grain": {
+   "amount": 0.227,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.165,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.236,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.068
+ },
+ "about": "When it comes to summer, we will think of greenery, ocean waves, gentle evening, and bubbling lemon soda... This summer-themed camera handles greens and yellows softly and fresh,  making portrait skin tones fairer, suitable for all scenes."
+}

@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "id": "GR",
+ "name": "GR",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/GR.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_gr.png",
+  "lutIntensity": 0.809,
+  "softness": 0.082,
+  "grain": {
+   "amount": 0.221,
+   "size": 1.1
+  },
+  "halation": {
+   "amount": 0.172,
+   "threshold": 0.8,
+   "tint": [
+    0.96,
+    1.0,
+    0.98
+   ]
+  },
+  "vignette": {
+   "amount": 0.192,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.048
+ }
+}

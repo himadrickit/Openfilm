@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "id": "SX70",
+ "name": "SX70",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/SX70.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_sx70.png",
+  "lutIntensity": 0.805,
+  "softness": 0.032,
+  "grain": {
+   "amount": 0.222,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.172,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.248,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.061
+ }
+}

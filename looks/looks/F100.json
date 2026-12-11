@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "F100",
+ "name": "F100",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/F100.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_f100.png",
+  "lutIntensity": 0.795,
+  "softness": 0.068,
+  "grain": {
+   "amount": 0.243,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.192,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.231,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.062
+ },
+ "about": "Rich colors with punchy reds and greens. Ideal for daylight street, landscape, and everyday photography."
+}

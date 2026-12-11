@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "XS3",
+ "name": "XS3",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/XS3.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_xs3.png",
+  "lutIntensity": 0.827,
+  "softness": 0.033,
+  "grain": {
+   "amount": 0.205,
+   "size": 0.95
+  },
+  "halation": {
+   "amount": 0.167,
+   "threshold": 0.78,
+   "tint": [
+    0.95,
+    0.98,
+    1.0
+   ]
+  },
+  "vignette": {
+   "amount": 0.224,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.037
+ },
+ "about": "This caramel-colored camera has a warm yellow tone, high saturation and brightness, which can perfectly restore the color and texture of food, making your pictures look appetizing. "
+}

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "id": "DISPO_K",
+ "name": "DISPO K",
+ "source": "ProCCD 5.3.1",
+ "cover": "cover/DISPO_K.png",
+ "chain": [
+  "lut",
+  "grain",
+  "vignette",
+  "halation"
+ ],
+ "params": {
+  "exposure": 0.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "warmth": 0.0,
+  "fade": 0.0,
+  "lut": "lut/gen_dispo_k.png",
+  "lutIntensity": 0.925,
+  "softness": 0.116,
+  "grain": {
+   "amount": 0.469,
+   "size": 1.2
+  },
+  "halation": {
+   "amount": 0.399,
+   "threshold": 0.72,
+   "tint": [
+    1.0,
+    0.78,
+    0.58
+   ]
+  },
+  "vignette": {
+   "amount": 0.516,
+   "inner": 0.3,
+   "outer": 0.85
+  },
+  "dispersion": 0.217
+ },
+ "about": "This camera, inspired by Kodak disposable film cameras, produces photos with vivid saturation, a yellow-green tone, and realistic film grain, perfectly replicating disposable film quality. It is ideal for everyday and portrait photography."
+}
